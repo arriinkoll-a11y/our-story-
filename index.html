@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <title>новогоднее письмо</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #250508;
+            --bg-wine: #4d0d14;
+            --cream: #f4ebe1;
+            --paper: #f7f1e8;
+            --gold: #d4af37;
+            --gold-soft: #e5c687;
+            --text-light: #f9f3eb;
+            --text-dark: #3a1a1d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0.015) 0px,
+                    rgba(255, 255, 255, 0.015) 1px,
+                    transparent 1px,
+                    transparent 4px
+                ),
+                radial-gradient(circle at center, var(--bg-wine) 0%, var(--bg-dark) 100%);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Падающие золотые искорки */
+        .sparkles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            top: -10px;
+            background: radial-gradient(circle, rgba(255,244,214,0.9) 0%, rgba(212,175,55,0) 70%);
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(105vh) translateX(25px); opacity: 0; }
+        }
+
+        /* Слайды */
+        .slides-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 18px 56px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(24px) scale(0.98);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Фестончатое кружево сверху на 3 слайде */
+        .lace-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 22px;
+            background-image: radial-gradient(circle at 12px 0, var(--cream) 11px, transparent 12px);
+            background-size: 24px 22px;
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        /* Типографика */
+        .script-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.1rem, 7vw, 3.6rem);
+            color: var(--gold-soft);
+            text-align: center;
+            margin-bottom: 18px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+
+        .serif-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.7rem, 5.5vw, 2.6rem);
+            color: var(--cream);
+            text-align: center;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+        }
+
+        .btn {
+            margin-top: 26px;
+            padding: 12px 30px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid var(--gold-soft);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn:hover, .btn:active {
+            background: var(--gold-soft);
+            color: var(--bg-dark);
+            box-shadow: 0 0 18px rgba(229, 198, 135, 0.4);
+        }
+
+        /* Ботанические веточки (SVG-акценты) */
+        .floral-corner {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+        .floral-tl { top: 8px; left: 8px; }
+        .floral-br { bottom: 32px; right: 8px; transform: rotate(180deg); }
+
+        /* СЛАЙД 1: Закрытый бордовый конверт */
+        .envelope-closed {
+            position: relative;
+            width: min(88vw, 340px);
+            height: 215px;
+            background: #6b111b;
+            border-radius: 6px;
+            box-shadow: 0 22px 48px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(229,198,135,0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.35s ease;
+        }
+
+        .envelope-closed:hover {
+            transform: scale(1.03) translateY(-4px);
+        }
+
+        .envelope-closed::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: calc(min(88vw, 340px) / 2) solid transparent;
+            border-right: calc(min(88vw, 340px) / 2) solid transparent;
+            border-top: 118px solid #821622;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+        }
+
+        .wax-seal {
+            position: relative;
+            z-index: 2;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #f3d78c, #b38b28);
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.55), inset 0 0 8px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #4b0d14;
+            animation: pulse 2.2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* СЛАЙД 2: Открытый конверт с карточкой */
+        .open-envelope-stage {
+            position: relative;
+            width: min(88vw, 360px);
+            padding-top: 20px;
+        }
+
+        .open-card-box {
+            position: relative;
+            background: var(--paper);
+            color: var(--text-dark);
+            padding: 36px 26px 40px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 6px solid #fffdf9;
+            outline: 1px solid var(--gold);
+            outline-offset: -10px;
+            z-index: 2;
+        }
+
+        .open-card-box h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            color: var(--bg-wine);
+            margin-bottom: 10px;
+        }
+
+        .open-card-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        /* СЛАЙД 3: Винил и плеер */
+        .vinyl-wrapper {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            margin: 10px 0 20px;
+        }
+
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, var(--cream) 0 18%, var(--bg-wine) 18% 20%, #141414 20% 42%, #1d1d1d 42.5%, #121212 43% 68%, #1d1d1d 68.5%, #111 69% 100%);
+            box-shadow: 0 15px 38px rgba(0,0,0,0.75), 0 0 0 5px rgba(255,255,255,0.06);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 10s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--bg-dark);
+            border-radius: 50%;
+        }
+
+        .vinyl.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .ctrl-btn {
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.75;
+            transition: opacity 0.2s;
+        }
+
+        .ctrl-btn:hover { opacity: 1; }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold-soft);
+            background: rgba(0,0,0,0.35);
+            color: var(--cream);
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            background: var(--gold-soft);
+            color: var(--bg-dark);
+        }
+
+        .song-title {
+            font-size: 0.85rem;
+            color: var(--gold-soft);
+            margin-top: 12px;
+            letter-spacing: 0.8px;
+            text-align: center;
+        }
+
+        /* СЛАЙД 4: 2 рваных медальона для фото + история */
+        .slide4-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            max-width: 960px;
+            width: 100%;
+        }
+
+        .photos-row {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .medallion {
+            width: min(41vw, 175px);
+            height: min(49vw, 210px);
+            background: var(--paper);
+            padding: 8px;
+            border-radius: 50% 48% 52% 46% / 48% 52% 47% 53%;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+            transition: transform 0.35s ease;
+            overflow: hidden;
+        }
+
+        .medallion:first-child { transform: rotate(-4deg); }
+        .medallion:last-child { transform: rotate(4deg); }
+        .medallion:hover { transform: rotate(0deg) scale(1.05); }
+
+        .medallion img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            display: block;
+            background: #d8c8b8;
+        }
+
+        .story-text {
+            max-width: 390px;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .story-text { text-align: left; }
+            .story-text .serif-title { text-align: left; }
+        }
+
+        .story-text p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.18rem;
+            line-height: 1.6;
+            color: var(--cream);
+            margin-bottom: 10px;
+        }
+
+        /* СЛАЙД 5: Светлый конверт */
+        .cream-envelope {
+            width: min(88vw, 340px);
+            height: 210px;
+            background: var(--cream);
+            border-radius: 6px;
+            box-shadow: 0 20px 48px rgba(0,0,0,0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.35s ease;
+        }
+
+        .cream-envelope:hover {
+            transform: scale(1.03) translateY(-4px);
+        }
+
+        .cream-envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            border-left: calc(min(88vw, 340px) / 2) solid transparent;
+            border-right: calc(min(88vw, 340px) / 2) solid transparent;
+            border-top: 115px solid #e6d8c5;
+        }
+
+        /* СЛАЙД 6: Письмо на рваной бумаге */
+        .letter-paper {
+            background: var(--paper);
+            color: var(--text-dark);
+            max-width: 620px;
+            width: 100%;
+            max-height: 68vh;
+            overflow-y: auto;
+            padding: 36px 28px;
+            border-radius: 4px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.68);
+            border: 1px solid rgba(212,175,55,0.5);
+            clip-path: polygon(
+                0% 1%, 3% 0%, 8% 1.5%, 14% 0%, 22% 1%, 31% 0%, 40% 1.2%, 49% 0%, 58% 1%, 67% 0%, 76% 1.5%, 85% 0%, 93% 1%, 100% 0.5%,
+                99% 12%, 100% 25%, 99% 38%, 100% 52%, 99% 66%, 100% 80%, 99% 93%, 100% 100%,
+                94% 99%, 86% 100%, 77% 99%, 68% 100%, 59% 98.8%, 50% 100%, 41% 99%, 32% 100%, 23% 98.8%, 14% 100%, 6% 99%, 0% 100%,
+                1% 88%, 0% 74%, 1% 60%, 0% 45%, 1% 30%, 0% 15%
+            );
+        }
+
+        .letter-paper h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.9rem;
+            color: var(--bg-wine);
+            margin-bottom: 16px;
+        }
+
+        .letter-paper p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.18rem;
+            line-height: 1.72;
+            margin-bottom: 12px;
+            white-space: pre-line;
+        }
+
+        .signature {
+            margin-top: 22px;
+            text-align: right;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.9rem;
+            color: var(--bg-wine);
+        }
+
+        /* Навигационные точки внизу */
+        .dots {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 9px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(244, 235, 225, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--gold-soft);
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sparkles-container" id="sparkles"></div>
+
+    <!-- ▼▼▼ ЗДЕСЬ ПОДКЛЮЧАЕТСЯ МУЗЫКА (положи файл song.mp3 рядом с index.html в GitHub) ▼▼▼ -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="slides-wrapper">
+
+        <!-- ==================== СЛАЙД 1 ==================== -->
+        <section class="slide active" id="slide-0">
+            
+            <h1 class="script-title">новогоднее письмо</h1>
+
+            <div class="envelope-closed" onclick="nextSlide()">
+                <div class="wax-seal">❤</div>
+            </div>
+
+            <button class="btn" onclick="nextSlide()">Нажми, чтобы открыть</button>
+        </section>
+
+        <!-- ==================== СЛАЙД 2 ==================== -->
+        <section class="slide" id="slide-1">
+            <div class="open-envelope-stage">
+                <div class="open-card-box">
+                    
+                    <h2>С новым годом, любимый</h2>
+                    
+                    <p>Я безумно сильно вас люблю, надеюсь весь следующий год пройдет также, как и конец этого ( рядом с вами)</p>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextSlide()">Дальше</button>
+        </section>
+
+        <!-- ==================== СЛАЙД 3 (МУЗЫКА) ==================== -->
+        <section class="slide" id="slide-2">
+            <div class="lace-top"></div>
+
+            
+            <h2 class="serif-title">песня, ассоциирующиеся с вами</h2>
+
+            <div class="vinyl-wrapper">
+                <div class="vinyl" id="vinylRecord"></div>
+            </div>
+
+            <div class="player-controls">
+                <button class="ctrl-btn" onclick="restartMusic()" title="Сначала">⏮</button>
+                <button class="play-btn" id="playPauseBtn" onclick="toggleMusic()">▶</button>
+                <button class="ctrl-btn" onclick="nextSlide()" title="Дальше">⏭</button>
+            </div>
+            <!-- ▼▼▼ НАЗВАНИЕ ПЕСНИ / ПОДПИСЬ ПОД ПЛЕЕРОМ ▼▼▼ -->
+            <div class="song-title" id="songStatus">Нажми Play, чтобы включить музыку</div>
+
+            <button class="btn" onclick="nextSlide()">Дальше</button>
+        </section>
+
+        <!-- ==================== СЛАЙД 4 (2 ФОТКИ + ИСТОРИЯ) ==================== -->
+        <section class="slide" id="slide-3">
+            <div class="slide4-grid">
+                <div class="photos-row">
+                    <div class="medallion">
+                        <!-- ▼▼▼ ПЕРВОЕ ФОТО (назови файл photo1.jpg и загрузи в GitHub) ▼▼▼ -->
+                        <img src="photo1.jpg" alt="Фото 1">
+                    </div>
+                    <div class="medallion">
+                        <!-- ▼▼▼ ВТОРОЕ ФОТО (назови файл photo2.jpg и загрузи в GitHub) ▼▼▼ -->
+                        <img src="photo2.jpg" alt="Фото 2">
+                    </div>
+                </div>
+
+                <div class="story-text">
+                   
+                    <h2 class="serif-title">новогоднее чудо, произошло и с нами</h2>
+                    
+                    <p>вот тут, когда я была маленькой, это был последний раз когда я верила в новогоднее чудо, но когда подходит конец года, я задумалась, о существовании чудес.И я поняла, что новогоднее чудо уже произошло,и это чудо я вижу каждый день.Вы каждый день дарите мне гору любви и заботы,дарите себя, надежду,веру.Я надеюсь, что я стала таким же чудом в вашей жизни и каждый новый год мы будем встречать вместе</p>
+                  
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextSlide()">Дальше</button>
+        </section>
+
+        <!-- ==================== СЛАЙД 5 (СВЕТЛЫЙ КОНВЕРТ) ==================== -->
+        <section class="slide" id="slide-4">
+            
+            <h2 class="serif-title">еще пару особенных слов</h2>
+
+            <div class="cream-envelope" onclick="nextSlide()">
+                <div class="wax-seal">✉</div>
+            </div>
+
+            <button class="btn" onclick="nextSlide()">Прочитать письмо</button>
+        </section>
+
+        <!-- ==================== СЛАЙД 6 (ПИСЬМО) ==================== -->
+        <section class="slide" id="slide-5">
+            <div class="letter-paper">
+                
+                <h3>любимый!</h3>
+
+                 
+                <p>вы мне стали домом, моим спокойствием, желанием любить и быть любимой. в этот новый год, я хочу пожелать исполнений всех ваших желаний, и если что то не успело случиться, то оно произойдет обязательно с вашим старанием в следующем году. я надеюсь что каждый год, будет для вас все более любим. пусть все ваши начинания, заканчиваются только ожидаемым вами результатом. пусть чудеса случаются, и радуют вас.</p>
+
+                <!-- ▼▼▼ ПОДПИСЬ В КОНЦЕ ПИСЬМА ▼▼▼ -->
+                <div class="signature">С любовью, ваша Аришка</div>
+            </div>
+
+            <button class="btn" onclick="goToSlide(0)">В начало</button>
+        </section>
+
+    </div>
+
+    <div class="dots" id="dotsContainer"></div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const audio = document.getElementById('bgMusic');
+        const vinyl = document.getElementById('vinylRecord');
+        const playBtn = document.getElementById('playPauseBtn');
+        const songStatus = document.getElementById('songStatus');
+        let currentSlide = 0;
+        let isPlaying = false;
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (idx === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(idx);
+            dotsContainer.appendChild(dot);
+        });
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dotsContainer.children[currentSlide].classList.remove('active');
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dotsContainer.children[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function toggleMusic() {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    vinyl.classList.add('playing');
+                    playBtn.textContent = '⏸';
+                    songStatus.textContent = 'Сейчас играет...';
+                }).catch(() => {
+                    songStatus.textContent = 'Добавь файл song.mp3 в GitHub рядом с index.html';
+                });
+            } else {
+                audio.pause();
+                isPlaying = false;
+                vinyl.classList.remove('playing');
+                playBtn.textContent = '▶';
+                songStatus.textContent = 'Пауза';
+            }
+        }
+
+        function restartMusic() {
+            audio.currentTime = 0;
+            if (!isPlaying) toggleMusic();
+        }
+
+        // Генерация падающих искорок
+        const sparklesContainer = document.getElementById('sparkles');
+        for (let i = 0; i < 32; i++) {
+            const s = document.createElement('div');
+            s.classList.add('sparkle');
+            const size = Math.random() * 5 + 3;
+            s.style.width = size + 'px';
+            s.style.height = size + 'px';
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.animationDuration = (Math.random() * 7 + 5) + 's';
+            s.style.animationDelay = (Math.random() * 5) + 's';
+            sparklesContainer.appendChild(s);
+        }
+    </script>
+</body>
+</html>
